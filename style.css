@@ -1,0 +1,605 @@
+:root {
+    --charcoal: #181310;
+    --charcoal-2: #221b16;
+    --ember: #d4661a;
+    --amber: #e8a33d;
+    --smoke: #8b8378;
+    --cream: #f2ead9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box
+}
+
+html {
+    scroll-behavior: smooth
+}
+
+body {
+    background: var(--charcoal);
+    color: var(--cream);
+    font-family: 'Tajawal', sans-serif;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+.display {
+    font-family: 'Markazi Text', serif;
+    font-weight: 700;
+}
+
+ ::selection {
+    background: var(--ember);
+    color: #fff
+}
+
+
+/* ---------- Nav ---------- */
+
+nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 6%;
+    background: rgba(24, 19, 16, 0);
+    transition: background .4s ease, padding .4s ease;
+}
+
+nav.scrolled {
+    background: rgba(24, 19, 16, .92);
+    backdrop-filter: blur(10px);
+    padding: 12px 6%;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, .4)
+}
+
+.logo {
+    font-family: 'Markazi Text', serif;
+    font-size: 1.8rem;
+    color: var(--amber);
+    letter-spacing: 1px
+}
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none
+}
+
+.nav-links a {
+    color: var(--cream);
+    text-decoration: none;
+    font-size: .95rem;
+    position: relative;
+    transition: color .3s
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    right: 0;
+    width: 0;
+    height: 2px;
+    background: var(--ember);
+    transition: width .3s
+}
+
+.nav-links a:hover {
+    color: var(--amber)
+}
+
+.nav-links a:hover::after {
+    width: 100%
+}
+
+.burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none
+}
+
+.burger span {
+    width: 26px;
+    height: 2px;
+    background: var(--cream)
+}
+
+
+/* ---------- Hero ---------- */
+
+.hero {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(24, 19, 16, .55) 0%, rgba(24, 19, 16, .85) 100%), url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 0 20px
+}
+
+.eyebrow {
+    color: var(--ember);
+    letter-spacing: 4px;
+    font-size: .8rem;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    display: block
+}
+
+.hero h1 {
+    font-size: clamp(3rem, 9vw, 6.5rem);
+    line-height: 1.05;
+    color: var(--cream)
+}
+
+.hero h1 span {
+    color: var(--amber)
+}
+
+.hero p {
+    margin: 22px auto 34px;
+    color: var(--smoke);
+    font-size: 1.15rem;
+    max-width: 520px
+}
+
+.btn {
+    display: inline-block;
+    background: var(--ember);
+    color: #fff;
+    padding: 14px 38px;
+    border-radius: 2px;
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: transform .25s, background .25s;
+    border: 1px solid var(--ember);
+}
+
+.btn:hover {
+    background: transparent;
+    transform: translateY(-3px)
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--cream);
+    margin-right: 14px
+}
+
+.btn-outline:hover {
+    background: var(--cream);
+    color: var(--charcoal)
+}
+
+
+/* ember particles */
+
+.embers {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden
+}
+
+.ember-dot {
+    position: absolute;
+    bottom: -10px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--amber), var(--ember));
+    animation: rise linear infinite;
+    opacity: 0;
+}
+
+@keyframes rise {
+    0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0
+    }
+    10% {
+        opacity: 1
+    }
+    100% {
+        transform: translateY(-100vh) translateX(20px);
+        opacity: 0
+    }
+}
+
+
+/* grill temp indicator */
+
+.grill-temp {
+    position: absolute;
+    bottom: 36px;
+    right: 6%;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: .8rem;
+    color: var(--smoke);
+    letter-spacing: 1px;
+}
+
+.flame-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ember);
+    animation: pulse 1.5s infinite
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        opacity: .4
+    }
+    50% {
+        opacity: 1
+    }
+}
+
+
+/* ---------- Section shared ---------- */
+
+section {
+    padding: 110px 8%
+}
+
+.section-head {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 60px
+}
+
+.section-head .eyebrow {
+    color: var(--ember)
+}
+
+.section-head h2 {
+    font-size: clamp(2.2rem, 5vw, 3.2rem)
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity .8s ease, transform .8s ease
+}
+
+.reveal.in {
+    opacity: 1;
+    transform: translateY(0)
+}
+
+
+/* ---------- About ---------- */
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    background: var(--charcoal-2)
+}
+
+.about img {
+    width: 100%;
+    border-radius: 4px;
+    filter: grayscale(15%) contrast(1.05)
+}
+
+.about h2 {
+    margin-bottom: 20px
+}
+
+.about p {
+    color: var(--smoke);
+    line-height: 1.9;
+    margin-bottom: 16px
+}
+
+.stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 30px
+}
+
+.stat b {
+    display: block;
+    font-size: 2.2rem;
+    color: var(--amber);
+    font-family: 'Markazi Text', serif
+}
+
+.stat span {
+    color: var(--smoke);
+    font-size: .85rem
+}
+
+
+/* ---------- Menu ---------- */
+
+.menu-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 50px;
+    flex-wrap: wrap
+}
+
+.tab-btn {
+    background: none;
+    border: 1px solid var(--smoke);
+    color: var(--cream);
+    padding: 10px 26px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Tajawal';
+    font-size: .9rem;
+    transition: .3s;
+}
+
+.tab-btn.active,
+.tab-btn:hover {
+    background: var(--ember);
+    border-color: var(--ember)
+}
+
+.menu-grid {
+    display: none;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px 60px;
+    max-width: 900px;
+    margin: 0 auto
+}
+
+.menu-grid.active {
+    display: grid
+}
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 1px dashed rgba(139, 131, 120, .3);
+    padding-bottom: 14px
+}
+
+.menu-item h4 {
+    font-family: 'Tajawal';
+    font-weight: 700;
+    font-size: 1.05rem
+}
+
+.menu-item small {
+    color: var(--smoke);
+    font-size: .82rem;
+    display: block;
+    margin-top: 4px
+}
+
+.menu-item .price {
+    color: var(--amber);
+    font-weight: 700;
+    white-space: nowrap;
+    font-family: 'Markazi Text', serif;
+    font-size: 1.3rem
+}
+
+
+/* ---------- Gallery ---------- */
+
+.gallery {
+    background: var(--charcoal-2)
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 4px;
+    filter: grayscale(20%);
+    transition: .4s
+}
+
+.gallery-grid img:hover {
+    filter: grayscale(0);
+    transform: scale(1.03)
+}
+
+.gallery-grid div:nth-child(1) {
+    grid-row: span 2
+}
+
+.gallery-grid div:nth-child(1) img {
+    height: 100%
+}
+
+
+/* ---------- Testimonials ---------- */
+
+.testi-wrap {
+    display: flex;
+    gap: 30px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scroll-snap-type: x mandatory
+}
+
+.testi {
+    min-width: 320px;
+    scroll-snap-align: start;
+    background: var(--charcoal-2);
+    padding: 32px;
+    border-radius: 6px;
+    border-right: 3px solid var(--ember);
+}
+
+.testi p {
+    color: var(--smoke);
+    line-height: 1.8;
+    margin-bottom: 16px;
+    font-style: italic
+}
+
+.testi b {
+    color: var(--amber)
+}
+
+
+/* ---------- Reservation ---------- */
+
+.reserve {
+    background: linear-gradient(rgba(24, 19, 16, .9), rgba(24, 19, 16, .9)), url('https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=1600&q=80') center/cover fixed
+}
+
+.reserve-box {
+    max-width: 600px;
+    margin: 0 auto;
+    background: rgba(34, 27, 22, .85);
+    padding: 50px;
+    border-radius: 8px;
+    border: 1px solid rgba(232, 163, 61, .2)
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px
+}
+
+input,
+select {
+    width: 100%;
+    padding: 13px;
+    background: var(--charcoal);
+    border: 1px solid var(--smoke);
+    color: var(--cream);
+    border-radius: 3px;
+    font-family: 'Tajawal';
+    font-size: .9rem;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--ember)
+}
+
+.reserve-box button {
+    width: 100%;
+    margin-top: 10px;
+    border: 1px solid var(--ember);
+    cursor: pointer
+}
+
+.confirm-msg {
+    display: none;
+    text-align: center;
+    color: var(--amber);
+    margin-top: 16px
+}
+
+
+/* ---------- Footer ---------- */
+
+footer {
+    background: var(--charcoal-2);
+    padding: 60px 8% 30px;
+    text-align: center
+}
+
+footer .logo {
+    margin-bottom: 16px
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 26px;
+    margin: 24px 0;
+    flex-wrap: wrap
+}
+
+.footer-links a {
+    color: var(--smoke);
+    text-decoration: none;
+    font-size: .9rem
+}
+
+.footer-links a:hover {
+    color: var(--amber)
+}
+
+.copyright {
+    color: var(--smoke);
+    font-size: .8rem;
+    margin-top: 30px;
+    border-top: 1px solid rgba(139, 131, 120, .15);
+    padding-top: 20px
+}
+
+@media(max-width:850px) {
+    .about,
+    .menu-grid {
+        grid-template-columns: 1fr
+    }
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr)
+    }
+    .gallery-grid div:nth-child(1) {
+        grid-row: span 1
+    }
+    .gallery-grid div:nth-child(1) img {
+        height: 220px
+    }
+    .nav-links {
+        position: fixed;
+        inset: 0 0 0 auto;
+        height: 100vh;
+        width: 70%;
+        background: var(--charcoal-2);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transform: translateX(100%);
+        transition: transform .4s ease;
+    }
+    .nav-links.open {
+        transform: translateX(0)
+    }
+    .burger {
+        display: flex
+    }
+    .form-row {
+        grid-template-columns: 1fr
+    }
+}
